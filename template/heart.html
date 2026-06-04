@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Heart Disease Prediction</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body>
+
+<div class="container p-5 my-5 bg-dark text-white text-center">
+    <h2>Heart Disease Detection</h2>
+</div>
+
+<div class="container bg-secondary p-4 text-white">
+<form action="/myapp/heart_prediction/" method="post">
+    {% csrf_token %}
+
+    <div class="row mb-3">
+        <div class="col-sm-4"><label>Age:</label></div>
+        <div class="col-sm-4">
+            <input type="number" name="Age" class="form-control" required>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-sm-4"><label>Sex:</label></div>
+        <div class="col-sm-4">
+            
+            <select name="Sex" id="Sex "  class="form-control" required>
+            <option value=" ">Select</option>
+            <option value="1">Male </option>
+            <option value="0">Female </option>
+            </select>
+        </div>
+    </div>
+
+   <div class="row mb-3">
+        <div class="col-sm-4"><label>ChestPain:</label></div>
+        <div class="col-sm-4">
+
+            <select name="ChestPain" id="ChestPain"  class="form-control" required>
+                <option value=" ">Select</option>    
+                <option value="0">Typical </option>
+                <option value="1">Asymptomatic </option>
+                <option value="2">Nonanginal </option>
+                <option value="3">Nontypical </option>
+            </select>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-sm-4"><label>RestBP:</label></div>
+        <div class="col-sm-4">
+            <input type="number" name="RestBP" class="form-control" required>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-sm-4"><label>Chol:</label></div>
+        <div class="col-sm-4">
+            <input type="number" name="Chol" class="form-control" required>
+        </div>
+    </div>
+
+   <div class="row mb-3">
+        <div class="col-sm-4"><label>Fbs:</label></div>
+        <div class="col-sm-4">
+            <input type="number" name="Fbs" class="form-control" required>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-sm-4"><label>RestECG:</label></div>
+        <div class="col-sm-4">
+            <input type="number" name="RestECG" class="form-control" required>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-sm-4"><label>MaxHR:</label></div>
+        <div class="col-sm-4">
+            <input type="number" name="MaxHR" class="form-control" required>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-sm-4"><label>ExAng:</label></div>
+        <div class="col-sm-4">
+            <input type="number" name="ExAng" class="form-control" required>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-sm-4"><label>Oldpeak:</label></div>
+        <div class="col-sm-4">
+            <input type="text" step="any" name="Oldpeak" class="form-control" required>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-sm-4"><label>Slope:</label></div>
+        <div class="col-sm-4">
+            <input type="number" step="any" name="Slope" class="form-control" required>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-sm-4"><label>Ca:</label></div>
+        <div class="col-sm-4">
+            <input type="number" step="any" name="Ca" class="form-control" required>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-sm-4"><label>Thal:</label></div>
+        <div class="col-sm-4">
+
+            <!-- Thal=['NA', 'normal', 'fixed', 'reversable'] -->
+
+            <select name="Thal" id="Thal"  class="form-control"required >
+                <option value=" ">Select</option>    
+                <option value="0">Fixed</option>
+                <option value="1">Normal </option>
+                <option value="2">Reversable </option>
+                <option value="3">NA </option>
+            </select>
+        </div>
+    </div>
+
+
+
+
+
+    <div class="text-center mt-4">
+        <button type="submit" class="btn btn-primary">Predict</button>
+    </div>
+<div>
+
+
+
+
+
+
+</form>
+</div>
+
+
+</body>
+</html>
